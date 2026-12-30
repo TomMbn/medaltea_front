@@ -44,6 +44,34 @@ Le recettage vérifie, sur le site, que chaque exigence de [specifications.md](s
 
 ## Anomalies et actions correctives
 
-| N° de scénario | Anomalie | Gravité | Correction (commit) | Revérifié le |
+| N° de scénario | Anomalie | Gravité | Correction | Revérifié le |
 |---|---|---|---|---|
-| 21 | 20 | 1 | 3 | |
+| R10 | Jours affichés fermés sur la page Horaires | Moyenne | 77c8249 | 30/12/2026 |
+| R15 | Message sans réponse décompté du quota | Moyenne | 77c8249 | 30/12/2026 |
+| R15 | Échec en local faute de crédits sur la clé utilisée | Mineure | Sans objet : réussi en production | 30/12/2026 |
+| R14 | Page de l'assistant à faire défiler avant l'accord | Mineure | Pull request 18 | 30/12/2026 |
+| R15 | Conseils inadaptés sur des questions sensibles (enfant, douleur, mal-être) | Haute | Pull request 18 | 30/12/2026 |
+| R15 | Page décalée vers le haut pendant une conversation, vide en bas | Moyenne | Pull request 19 | À faire après mise en ligne |
+| R17 | Mascotte sur le texte de l'accord | Mineure | 77c8249 | 30/12/2026 |
+| R18 | En production, la limite de messages ne s'applique pas : le compteur est gardé en mémoire de chaque instance du serveur | Haute | Non corrigé, demande un stockage partagé | |
+| R24 | « 0 praticien » annoncé pendant une panne | Mineure | 77c8249 | 30/12/2026 |
+
+## Rejeu en production
+
+Le 30/12/2026, sur https://leya-sante.fr (version 85fd29f), par Claude Code dans Chrome, limité aux scénarios sans écriture de données.
+
+| N° | Résultat |
+|---|---|
+| R01 | OK |
+| R02 | OK : 331 praticiens autour de Nantes, même nombre en vue Carte |
+| R03 | OK |
+| R04 | OK, sans réserver |
+| R14 | OK : saisie inactive, accord affiché au-dessus |
+| R15 | OK, avec le décalage de page noté plus haut |
+| R16 | OK |
+| R17 | OK |
+| R18 | KO : plus de 10 réponses obtenues à la suite |
+| R21 | OK : aucun appel à l'API |
+| R22 | OK sur le premier élément (« Aller au contenu ») |
+
+Non rejoués en production : R05 à R13, R19 et R20 (ils créent ou modifient des données, ou demandent un compte praticien ou administrateur), R23 et R24. Leurs résultats du tableau principal valent pour la version 15036e6.

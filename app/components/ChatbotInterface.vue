@@ -40,6 +40,8 @@
             <div class="relative p-[3px] rounded-[20px] isolate">
               <div class="absolute inset-0 rounded-[20px] -z-10" style="background: linear-gradient(90deg, #EC7F7A 0%, #FFFFFF 47%, #90BAD1 100%)"></div>
               <div class="focus-ring-within bg-white rounded-[17.5px] px-5 lg:pl-[23px] lg:pr-8 pt-5 pb-5 lg:pb-[23px] flex flex-col gap-6 lg:gap-[35px] short:gap-4 short:pb-4">
+                <!-- L'accord se lit avant la saisie qu'il débloque, et prend la place des suggestions : la page ne s'allonge pas -->
+                <ChatConsentNotice v-if="!hasConsent" inline @accept="giveConsent" />
                 <div class="flex items-start justify-between gap-4">
                   <textarea
                     v-model="userInput"
@@ -56,9 +58,7 @@
                     <Ban v-else :size="22" stroke-width="2.5" aria-hidden="true" />
                   </button>
                 </div>
-                <!-- L'accord prend la place des suggestions, inactives tant qu'il n'est pas donné : la page ne s'allonge pas -->
-                <ChatConsentNotice v-if="!hasConsent" inline @accept="giveConsent" />
-                <div v-else class="flex flex-wrap gap-3 lg:gap-[22px]">
+                <div v-if="hasConsent" class="flex flex-wrap gap-3 lg:gap-[22px]">
                   <button v-for="chip in suggestions" :key="chip" type="button" class="h-12 lg:h-[61px] px-[10px] min-w-[0] bg-white border border-neutre-200 rounded-[20px] text-[16px] lg:text-[20px] text-black leading-[normal] hover:bg-bleu-50 transition-colors disabled:opacity-50" :disabled="isInputLocked" @click="userInput = chip; sendMessage()">{{ chip }}</button>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 <template>
-  <div class="text-left text-vert-900" :class="inline ? 'border-t border-bleu-100 pt-4' : 'bg-white border border-bleu-100 rounded-[20px] px-5 py-4'">
+  <div class="text-left text-vert-900" :class="inline ? 'border-b border-bleu-100 pb-4' : 'bg-white border border-bleu-100 rounded-[20px] px-5 py-4'">
     <label class="flex items-start gap-3 text-[15px] lg:text-[16px] leading-snug cursor-pointer">
       <input v-model="checked" type="checkbox" class="mt-1 w-5 h-5 shrink-0 accent-vert-900" />
       <span>J’ai 18 ans ou plus et j’accepte que mes messages, qui peuvent contenir des informations sur ma santé, soient transmis à Google (Gemini) pour générer les réponses de Léya. Je peux retirer cet accord à tout moment. <NuxtLink to="/politique-de-confidentialite" class="underline">En savoir plus</NuxtLink></span>

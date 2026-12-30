@@ -2,7 +2,7 @@
   <div 
     :class="[
       'relative flex flex-col font-sans antialiased selection:bg-[#EC7F7A]/30 overflow-x-hidden',
-      isChatPage ? 'h-[100dvh] overflow-hidden bg-gradient-to-b from-bleu-50 to-[#e0ecf2]' : 'bg-[#e0ecf2] min-h-screen overflow-y-auto'
+      isChatPage ? 'h-[100dvh] overflow-clip bg-gradient-to-b from-bleu-50 to-[#e0ecf2]' : 'bg-[#e0ecf2] min-h-screen overflow-y-auto'
     ]"
   >
     <!-- Navbar (Hidden on Auth pages) -->

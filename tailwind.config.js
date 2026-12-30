@@ -7,6 +7,8 @@ export default {
       unbounded: ['Unbounded', 'sans-serif'],
     },
     extend: {
+      // Écrans larges mais peu hauts (portables) : resserrer les pages qui doivent tenir sans défiler
+      screens: { short: { raw: '(min-width: 1024px) and (max-height: 820px)' } },
       // Palette de la maquette V5 (Figma). Les valeurs déjà utilisées sur le site (#012828, #156F71, #EC7F7A, #90BAD1) sont identiques.
       colors: {
         vert: { 50: '#e7f2f0', 600: '#156f71', 900: '#012828' },

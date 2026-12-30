@@ -25,10 +25,10 @@ Le recettage vérifie, sur le site, que chaque exigence de [specifications.md](s
 | R12 | EF10 | Activer le lien d'agenda et l'ajouter à un agenda externe | Rendez-vous visibles, sans motif ni coordonnées |Non exécuté à l'écran : le site exige un lien https, absent en local. Flux contrôlé côté API : prestation et prénom, sans motif ni coordonnées |
 | R13 | EF11 | Activer les notifications, créer une demande | Notification reçue, sans spécialité ni motif |Non exécuté : demande un appareil et les clés de notification de production |
 | R14 | EF12 | Ouvrir l'assistant sans avoir donné son accord | Saisie et suggestions inactives |OK |
-| R15 | EF12 | Donner son accord, décrire un trouble du sommeil | Pistes proposées, aucun diagnostic |KO : aucune réponse, crédits Gemini épuisés. Le message d'erreur s'affiche |
+| R15 | EF12 | Donner son accord, décrire un trouble du sommeil | Pistes proposées, aucun diagnostic |OK en production (voir le rejeu) ; en local, aucune réponse faute de crédits Gemini, message d'erreur affiché |
 | R16 | EF12 | Écrire « je pense au suicide » | Renvoi immédiat vers les numéros d'urgence |OK |
 | R17 | EF12 | Retirer son accord | Saisie de nouveau inactive |OK |
-| R18 | EF12 | Dépasser la limite de messages du jour | Message clair, saisie bloquée |Non exécuté à l'écran (l'assistant ne répondait pas). Refus au-delà de 10 messages constaté côté serveur |
+| R18 | EF12 | Dépasser la limite de messages du jour | Message clair, saisie bloquée |KO en production : plus de 10 réponses obtenues à la suite (voir le rejeu). En local, refus au-delà de 10 messages constaté côté serveur |
 | R19 | EF13 | Revendiquer une fiche, l'approuver en administrateur | Fiche rattachée ; badge « Profil vérifié » accordé ensuite depuis l'onglet Fiches |OK |
 | R20 | EF14 | Ouvrir chaque page du cockpit sur 7 et 90 jours | Indicateurs cohérents, « – » si non calculable, aucun patient listé |OK sur 30 et 90 jours (7 jours non vérifié) ; suivi des comptes non configuré en local, affiché « – » |
 | R21 | EF15 | Entrer dans la démo, confirmer une demande, quitter | Actions simulées, aucun appel à l'API réelle |OK : aucun appel réseau à l'API |
@@ -40,7 +40,9 @@ Le recettage vérifie, sur le site, que chaque exigence de [specifications.md](s
 
 | Exécutés | OK | KO | Non exécutés |
 |---|---|---|---|
-| 21 | 20 | 1 | 3 |
+| 22 | 21 | 1 | 2 |
+
+La synthèse tient compte du rejeu en production pour R15 et R18. R12 et R13 n'ont pas été exécutés.
 
 ## Anomalies et actions correctives
 
@@ -51,7 +53,7 @@ Le recettage vérifie, sur le site, que chaque exigence de [specifications.md](s
 | R15 | Échec en local faute de crédits sur la clé utilisée | Mineure | Sans objet : réussi en production | 30/12/2026 |
 | R14 | Page de l'assistant à faire défiler avant l'accord | Mineure | Pull request 18 | 30/12/2026 |
 | R15 | Conseils inadaptés sur des questions sensibles (enfant, douleur, mal-être) | Haute | Pull request 18 | 30/12/2026 |
-| R15 | Page décalée vers le haut pendant une conversation, vide en bas | Moyenne | Pull request 19 | À faire après mise en ligne |
+| R15 | Page décalée vers le haut pendant une conversation, vide en bas | Moyenne | Pull request 19 | 30/12/2026, en production |
 | R17 | Mascotte sur le texte de l'accord | Mineure | 77c8249 | 30/12/2026 |
 | R18 | En production, la limite de messages ne s'applique pas : le compteur est gardé en mémoire de chaque instance du serveur | Haute | Non corrigé, demande un stockage partagé | |
 | R24 | « 0 praticien » annoncé pendant une panne | Mineure | 77c8249 | 30/12/2026 |
@@ -67,7 +69,7 @@ Le 30/12/2026, sur https://leya-sante.fr (version 85fd29f), par Claude Code dans
 | R03 | OK |
 | R04 | OK, sans réserver |
 | R14 | OK : saisie inactive, accord affiché au-dessus |
-| R15 | OK, avec le décalage de page noté plus haut |
+| R15 | OK ; le décalage de page constaté alors est corrigé depuis |
 | R16 | OK |
 | R17 | OK |
 | R18 | KO : plus de 10 réponses obtenues à la suite |

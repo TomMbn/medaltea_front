@@ -5,7 +5,6 @@ Ce guide présente Léya du point de vue de ses trois profils : **patient** (ou 
 ## 1. Visiteur et patient
 
 ### Sans compte
-- **Assistant IA** (`/chatbot`) : décrivez ce que vous ressentez ; l'assistant propose des médecines douces adaptées et, si vous l'acceptez, des praticiens proches. Il ne pose aucun diagnostic. En cas d'urgence, il renvoie vers le 15. La conversation reste dans votre navigateur et disparaît à la fermeture de l'onglet.
 - **Pages de médecines** (`/medecines`) : présentation de chaque pratique, avec les praticiens associés.
 - **Trouver un praticien** (`/trouver-un-praticien`) : recherche par ville (rayon de 15 km), par nom ou par médecine, en liste ou sur la **carte**. Si la ville est inconnue, le site propose de chercher un praticien portant ce nom.
 - **Fiche praticien** : présentation, adresse, prestations, horaires et disponibilités.
@@ -13,8 +12,9 @@ Ce guide présente Léya du point de vue de ses trois profils : **patient** (ou 
 
 ### Avec un compte
 1. **Créer un compte** (`/register`), puis se connecter (`/login`).
-2. **Mes rendez-vous** : suivre les demandes (en attente, confirmé, refusé, autre créneau proposé), annuler, exporter en iCal.
-3. **Mon compte** : préférences de recherche (ville, rayon), notifications, **export** de toutes vos données et **suppression** du compte, mesure d'audience (droit d'opposition).
+2. **Assistant IA** (`/chatbot`), réservé aux comptes connectés et aux personnes majeures : après avoir donné votre accord, décrivez ce que vous ressentez ; l'assistant propose des médecines douces adaptées et, si vous l'acceptez, des praticiens proches. Il ne pose aucun diagnostic. En cas d'urgence, il renvoie vers le 15. La conversation reste dans votre navigateur et disparaît à la fermeture de l'onglet.
+3. **Mes rendez-vous** : suivre les demandes (en attente, confirmé, refusé, autre créneau proposé), annuler, exporter en iCal.
+4. **Mon compte** : préférences de recherche (ville, rayon), notifications, **export** de toutes vos données et **suppression** du compte, mesure d'audience (droit d'opposition).
 
 ## 2. Praticien
 

@@ -36,7 +36,7 @@ flowchart TB
   SSR --> GW
   GW -- "Bearer (jeton du cookie)" --> API
   ROUTES -- "auth, profil" --> API
-  ROUTES -- "message + historique" --> GEM
+  ROUTES -- "message + historique, après accord" --> GEM
   ROUTES -- "requête de géocodage" --> IGN
   API --> DB
   API --- JOBS

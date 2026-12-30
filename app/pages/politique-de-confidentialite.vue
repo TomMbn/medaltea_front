@@ -116,7 +116,8 @@
       Ces messages sont traités avec votre consentement explicite, demandé avant votre premier message et que vous pouvez
       retirer à tout moment depuis la page de l'assistant, et sont
       transmis à notre sous-traitant Google (modèle Gemini) pour générer les réponses. {{ legal.brandName }} ne
-      conserve pas ces conversations ; Google peut toutefois les traiter selon ses propres conditions d'utilisation de l'API.
+      conserve pas ces conversations. Dans le cadre du service payant utilisé, Google n'utilise pas ces messages pour améliorer
+      ses produits, mais les conserve pendant une durée limitée pour détecter les usages abusifs.
     </p>
 
     <h2>Fiches de praticiens créées par {{ legal.brandName }}</h2>

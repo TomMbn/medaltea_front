@@ -28,20 +28,18 @@
     <!-- Zone de discussion -->
     <section class="flex-1 min-w-0 min-h-0 flex flex-col" :class="isChatActive ? 'xl:pl-[78px] xl:pr-[17px]' : ''" aria-label="Discussion avec Léya">
       <!-- Accueil : logo, titre -->
-      <div v-if="!isChatActive" class="flex-1 min-h-0 overflow-y-auto scrollbar-hide flex flex-col items-center pb-10 xl:pb-[34px] xl:pl-[28px]">
+      <div v-if="!isChatActive" class="flex-1 min-h-0 overflow-y-auto scrollbar-hide flex flex-col items-center pb-10 xl:pb-[34px] xl:pl-[28px] short:pb-3">
         <!-- my-auto (et non justify-center) : centré s'il y a de la place, sinon le haut reste accessible en défilant -->
         <div class="w-full max-w-[970px] mx-auto my-auto flex flex-col items-center">
-          <img src="/images/logo.svg" alt="Léya" class="h-12 lg:h-[65px] w-auto" />
-          <h2 class="mt-8 lg:mt-[68px] font-unbounded font-normal text-[22px] sm:text-[28px] lg:text-[32px] leading-[normal] text-vert-900 text-center">Posez-moi votre question</h2>
+          <img src="/images/logo.svg" alt="Léya" class="h-12 lg:h-[65px] w-auto short:h-10" />
+          <h2 class="mt-8 lg:mt-[68px] short:mt-4 font-unbounded font-normal text-[22px] sm:text-[28px] lg:text-[32px] leading-[normal] text-vert-900 text-center">Posez-moi votre question</h2>
 
-          <ChatConsentNotice v-if="!hasConsent" class="w-full mt-8" @accept="giveConsent" />
-
-          <div class="panda-zone relative w-full mt-12 lg:mt-[46px]">
+          <div class="panda-zone relative w-full mt-12 lg:mt-[46px] short:mt-6">
             <!-- Mascotte, posée sur le bord de la saisie -->
             <img src="/images/chatbot-mascotte-accueil.webp" alt="" v-if="hasConsent" aria-hidden="true" width="148" height="175" class="panda hidden sm:block absolute right-6 lg:right-[-4px] bottom-[calc(100%-22px)] w-[110px] lg:w-[148px] xl:w-[110px] 2xl:w-[148px] h-auto pointer-events-none select-none" />
             <div class="relative p-[3px] rounded-[20px] isolate">
               <div class="absolute inset-0 rounded-[20px] -z-10" style="background: linear-gradient(90deg, #EC7F7A 0%, #FFFFFF 47%, #90BAD1 100%)"></div>
-              <div class="focus-ring-within bg-white rounded-[17.5px] px-5 lg:pl-[23px] lg:pr-8 pt-5 pb-5 lg:pb-[23px] flex flex-col gap-6 lg:gap-[35px]">
+              <div class="focus-ring-within bg-white rounded-[17.5px] px-5 lg:pl-[23px] lg:pr-8 pt-5 pb-5 lg:pb-[23px] flex flex-col gap-6 lg:gap-[35px] short:gap-4 short:pb-4">
                 <div class="flex items-start justify-between gap-4">
                   <textarea
                     v-model="userInput"
@@ -58,15 +56,17 @@
                     <Ban v-else :size="22" stroke-width="2.5" aria-hidden="true" />
                   </button>
                 </div>
-                <div class="flex flex-wrap gap-3 lg:gap-[22px]">
+                <!-- L'accord prend la place des suggestions, inactives tant qu'il n'est pas donné : la page ne s'allonge pas -->
+                <ChatConsentNotice v-if="!hasConsent" inline @accept="giveConsent" />
+                <div v-else class="flex flex-wrap gap-3 lg:gap-[22px]">
                   <button v-for="chip in suggestions" :key="chip" type="button" class="h-12 lg:h-[61px] px-[10px] min-w-[0] bg-white border border-neutre-200 rounded-[20px] text-[16px] lg:text-[20px] text-black leading-[normal] hover:bg-bleu-50 transition-colors disabled:opacity-50" :disabled="isInputLocked" @click="userInput = chip; sendMessage()">{{ chip }}</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <p class="mt-5 lg:mt-[22px] text-center text-[14px] lg:text-[16px] text-neutre-600 leading-snug">Exemples : « Je me réveille à 4 h chaque nuit » · « J’ai mal au bas du dos depuis une semaine »</p>
-          <p class="mt-6 lg:mt-[25px] flex items-start justify-center gap-2 text-center text-[14px] lg:text-[16px] text-vert-600 leading-snug max-w-[786px]">
+          <p v-if="hasConsent" class="mt-5 lg:mt-[22px] short:mt-3 text-center text-[14px] lg:text-[16px] text-neutre-600 leading-snug">Exemples : « Je me réveille à 4 h chaque nuit » · « J’ai mal au bas du dos depuis une semaine »</p>
+          <p class="mt-6 lg:mt-[25px] short:mt-3 flex items-start justify-center gap-2 text-center text-[14px] lg:text-[16px] text-vert-600 leading-snug max-w-[786px]">
             <Info :size="16" class="shrink-0 mt-0.5" aria-hidden="true" />
             <span>Léya ne pose pas de diagnostic et ne remplace pas un avis médical. En cas d’urgence, appelez le 15. Évitez de saisir des informations qui vous identifient. <NuxtLink to="/politique-de-confidentialite" class="underline">Confidentialité</NuxtLink>
               <template v-if="hasConsent"> · <button type="button" class="underline" @click="withdrawConsent">Retirer mon accord</button></template>

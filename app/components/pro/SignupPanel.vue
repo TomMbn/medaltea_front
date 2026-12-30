@@ -4,7 +4,7 @@
     <img src="/images/footer/feuille-1.svg" alt="" aria-hidden="true" class="absolute left-[10%] bottom-[34%] w-[150px] opacity-20 -rotate-[25deg] pointer-events-none select-none" style="animation: none;" />
     <img src="/images/footer/feuille-5.svg" alt="" aria-hidden="true" class="absolute right-[3%] top-[10%] w-[200px] opacity-20 rotate-[15deg] pointer-events-none select-none" style="animation: none;" />
 
-    <NuxtLink to="/" class="relative inline-flex items-center gap-[10px] self-start" aria-label="Léya, retour à l'accueil">
+    <NuxtLink to="/" class="relative inline-flex items-center gap-[10px] self-start" aria-label="Léya Pro, retour à l'accueil">
       <img src="/images/footer/logo-blanc.svg" alt="" width="89" height="40" class="h-10 w-auto" style="animation: none;" />
       <span class="rounded-full bg-corail-500 px-4 py-[9px] text-[16px] font-medium leading-[normal] text-vert-900">Pro</span>
     </NuxtLink>

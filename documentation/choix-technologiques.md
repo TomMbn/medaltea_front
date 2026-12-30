@@ -45,6 +45,20 @@ Ce document justifie la pile retenue au regard des alternatives, du contexte du 
 | Animations réduites | Respect de « réduire les animations » du système |
 | À mesurer | Poids de l'accueil mobile (1,2 Mo le 13/10), score EcoIndex / GreenIT, consommation du serveur dédié : non mesurés à ce jour |
 
+### Mesure de la consommation
+
+La consommation électrique n'est pas mesurable directement chez l'hébergeur. On suit le poids transféré, principal levier côté site. Mesure du 30/12/2026 sur la production, première visite sans cache, navigateur Chromium :
+
+| Page | Requêtes | Poids transféré |
+|---|---|---|
+| `/` | 108 | 523 Ko |
+| `/medecines` | 122 | 668 Ko |
+| `/medecines/sophrologie` | 101 | 450 Ko |
+| `/trouver-un-praticien` | 103 | 411 Ko |
+| `/praticiens-pro` | 104 | 480 Ko |
+
+Le nombre de requêtes (une centaine par page) est le point à améliorer en priorité.
+
 ## Veille technologique (à compléter avec vos propres lectures)
 
 Sources de référence à citer et à dater dans le dossier :

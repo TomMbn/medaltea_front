@@ -2,7 +2,7 @@
 
 Document de travail pour le dossier, selon la méthode de la CNIL (description, nécessité et proportionnalité, risques, mesures, validation). Il porte sur les deux traitements qui peuvent faire apparaître des **données de santé** : l'assistant IA (traitement 4 du [registre](donnees-personnelles.md)) et le motif facultatif des rendez-vous (traitements 2 et 3). Il **doit être validé par le responsable du traitement** ; il ne constitue pas un avis juridique.
 
-*Version du 16/10/2026.*
+*Version du 30/12/2026.*
 
 ## 1. Pourquoi une analyse d'impact
 
@@ -25,7 +25,7 @@ Cycle de vie de l'assistant : saisie, envoi du message et de l'historique à la 
 
 - **Finalité légitime et précise** : orienter, pas diagnostiquer. L'assistant le dit et renvoie vers le 15 en cas d'urgence.
 - **Minimisation** : aucun champ de santé obligatoire ; le motif est facultatif et limité ; le site ne stocke pas la conversation ; la position envoyée est arrondie à 1 km et n'est pas transmise à l'assistant.
-- **Base légale** : consentement explicite pour l'assistant (avertissement avant saisie) ; consentement distinct `consentHealthData` pour le motif d'une réservation sans compte.
+- **Base légale** : consentement explicite pour l'assistant (case à cocher avant le premier message, retirable, vérifiée aussi par le serveur) ; consentement distinct `consentHealthData` pour le motif d'une réservation sans compte.
 - **Information** : politique de confidentialité, mention « assistant IA », avertissement avant la première saisie.
 - **Droits** : export et suppression des données dans « Mon compte » ; effacement par lien secret pour un invité ; opposition aux statistiques.
 - **Sous-traitant** : Google (Gemini) ; fonctions du site désormais à Paris. Transfert hors UE à encadrer (voir plan d'action).
@@ -48,7 +48,7 @@ Cycle de vie de l'assistant : saisie, envoi du message et de l'historique à la 
 | # | Action | Responsable | État |
 |---|---|---|---|
 | 1 | Obtenir la confirmation écrite (conditions de l'API Gemini) : pas d'entraînement sur les contenus ; encadrement du transfert hors UE (clauses types) | Équipe | À faire |
-| 2 | Compléter la politique de confidentialité : notifications push, lien d'agenda, réservation sans compte | Équipe | À faire |
+| 2 | Compléter la politique de confidentialité : notifications push, lien d'agenda, réservation sans compte | Équipe | Fait le 30/12/2026, à relire |
 | 3 | Confirmer côté API les durées de conservation (rendez-vous, invités, abonnements push) et les sauvegardes | Équipe API | À faire |
 | 4 | Vérifier après déploiement que les fonctions s'exécutent à Paris (`cdg1`) | Équipe | À vérifier |
 | 5 | Relire les réponses de l'assistant sur un échantillon de situations sensibles (douleur aiguë, détresse psychique, enfant) | Équipe | À faire |

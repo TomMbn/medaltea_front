@@ -1,7 +1,7 @@
 <template>
   <aside class="bg-vert-600 text-white flex flex-col gap-2 lg:h-full lg:w-[280px] lg:shrink-0 px-5 pt-5 lg:pt-8 pb-4 lg:pb-6 overflow-y-auto" aria-label="Espace praticien">
     <div class="flex items-center justify-between lg:justify-start gap-[10px] lg:pb-7 lg:pl-3">
-      <NuxtLink to="/pro" class="flex items-center gap-[10px]" aria-label="Léya, tableau de bord praticien">
+      <NuxtLink to="/pro" class="flex items-center gap-[10px]" aria-label="Léya Pro, tableau de bord praticien">
         <img src="/images/footer/logo-blanc.svg" alt="" width="76" height="34" class="h-[34px] w-auto" style="animation: none;" />
         <span class="rounded-full bg-corail-500 px-4 py-[9px] text-[16px] font-medium leading-[normal] text-vert-900">Pro</span>
       </NuxtLink>

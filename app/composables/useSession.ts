@@ -41,6 +41,8 @@ export const useSession = () => {
     useState<any[]>('leya-chat-messages', () => []).value = []
     useState<boolean>('leya-chat-typing', () => false).value = false
     useState<number>('leya-chat-epoch', () => 0).value++
+    // Appareil partagé : l'accord donné à l'assistant est redemandé au compte suivant
+    if (import.meta.client) localStorage.removeItem(CHAT_CONSENT_KEY)
     if (inDemo.value) { forgetDemo(); demo.value = null; return }
     try {
       // Appareil partagé : le compte suivant ne doit pas recevoir les notifications de celui-ci

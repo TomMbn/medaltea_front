@@ -4,6 +4,8 @@
 |---|---|
 | [guide-utilisateur.md](guide-utilisateur.md) | Mode d'emploi patient, praticien et administrateur |
 | [guide-installation.md](guide-installation.md) | Installation locale, variables, tests, mise en production, dépannage |
+| [specifications.md](specifications.md) | Acteurs, exigences fonctionnelles et non fonctionnelles, hors périmètre |
+| [recettage.md](recettage.md) | Cahier de recettage : scénarios, synthèse, actions correctives |
 | [architecture.md](architecture.md) | Schéma d'architecture, composants, emplacement des données, choix de conception, limites |
 | [sequences.md](sequences.md) | Diagrammes de séquence : connexion, recherche par ville, réservation, assistant IA, notifications |
 | [deploiement-ci-cd.md](deploiement-ci-cd.md) | Chaîne de livraison, intégration continue, environnements, retour arrière, performances, points à traiter |

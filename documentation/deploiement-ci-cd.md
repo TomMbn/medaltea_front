@@ -16,7 +16,7 @@ flowchart LR
 | Étape | Outil | Détail |
 |---|---|---|
 | Développement | Nuxt en mode développement | Rechargement à chaud ; faux serveur local (non versionné) pour tester sans comptes réels |
-| Contrôle automatique | GitHub Actions (`.github/workflows/ci.yml`) | À chaque push sur `main` ou `develop` et chaque demande de fusion : `vitest` (46 tests), construction (`npm run build`), Playwright sur le site construit (46 tests, dont accessibilité). Rapports conservés 14 jours |
+| Contrôle automatique | GitHub Actions (`.github/workflows/ci.yml`) | À chaque push sur `main` ou `develop` et chaque demande de fusion : lint et types, `vitest` (164 tests), construction (`npm run build`), Playwright sur le site construit (112 tests, dont accessibilité). Rapports conservés 14 jours |
 | Mise en production | Vercel (liaison Git) | Chaque push sur `main` déclenche une construction puis une mise en ligne ; chaque branche a aussi une adresse d'aperçu |
 | Retour arrière | Vercel | Une version précédente peut être remise en production en un clic (« Promote to Production »), sans reconstruire |
 | Secrets | Variables d'environnement Vercel | Clé Gemini, adresse de l'API, clé publique Turnstile, réglages Umami ; rien n'est versionné (`.env` ignoré) |
@@ -39,7 +39,7 @@ Posés par `nuxt.config.ts` (`routeRules`) : `Strict-Transport-Security` (Vercel
 
 - **Audit du 13/10/2026** (production, mobile émulé en 4G lente) : accueil LCP 4,0 s, CLS 0 ; ordinateur LCP 0,5 s. Pages de médecine : LCP 2,5 s. Depuis, `favicon.png` est passé de 342 Ko à 19 Ko ; une nouvelle mesure est à refaire.
 - **Audience** : Umami auto-hébergé (pages, étapes de recherche et de réservation, vitesse d'affichage), consultable par l'équipe.
-- **Tableau de bord** : les métriques Vercel (requêtes, durées d'exécution des fonctions, erreurs) et Umami servent de tableaux de bord ; aucun tableau de bord de supervision dédié n'est en place.
+- **Tableaux de bord** : cockpit d'administration (`/admin`, indicateurs d'usage), Grafana côté API (supervision et alertes), métriques Vercel et Umami pour le site.
 - **Montée en charge** : non testée. Le site est sans état et s'appuie sur le CDN pour les pages publiques ; la capacité réelle est limitée par l'API et sa base (un seul serveur).
 
 ## Points d'attention à traiter
@@ -48,3 +48,4 @@ Posés par `nuxt.config.ts` (`routeRules`) : `Strict-Transport-Security` (Vercel
 2. **Protection de la branche `main`** : exiger que la CI passe avant la fusion.
 3. **CSP bloquante** : activée le 16/10/2026 après un relevé sans aucune violation sur 17 pages et 3 parcours (démo, réservation, assistant) ; contrôlée par `tests/e2e/csp.spec.ts`. Reste à surveiller après déploiement : Turnstile et la mesure d'audience, non exercés en local (les journaux `/api/csp-report` signalent tout blocage).
 4. **Test de charge** : fait (voir [test-de-charge.md](test-de-charge.md)) ; à rejouer avant une évolution majeure.
+5. **Dépendances** (30/12/2026) : `npm audit` signale encore des alertes sans correctif compatible, dont une sérieuse sur `tar`, utilisé seulement pendant la construction (`nitropack`, `@vercel/nft`) et absent du site servi. À revoir à chaque montée de version de Nuxt.

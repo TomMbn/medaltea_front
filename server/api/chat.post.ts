@@ -1,4 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { hasChatConsent } from "../../app/utils/chatConsent";
+import { reponseUrgence } from "../../app/utils/urgence";
 
 export default defineEventHandler(async (event) => {
     const body = await readBody(event);
@@ -9,6 +11,11 @@ export default defineEventHandler(async (event) => {
 
     // --- AUTHENTICATION CHECK (token vérifié auprès du backend) ---
     const user = await requireUser(event);
+
+    // --- CONSENTEMENT EXPLICITE (données de santé possibles) : rien n'est envoyé à Google sans lui ---
+    if (!hasChatConsent(body?.consent)) {
+        throw createError({ statusCode: 403, statusMessage: 'Votre accord est nécessaire avant de discuter avec Léya.' });
+    }
 
     // --- INPUT VALIDATION ---
     if (typeof message !== 'string' || !message.trim() || message.length > 2000) {
@@ -25,6 +32,13 @@ export default defineEventHandler(async (event) => {
                 .map((p: any) => ({ text: p.text.slice(0, 4000) })),
         }))
         .filter((m: any) => m.parts.length > 0);
+
+    // --- URGENCE : réponse fixe, sans appel au modèle et sans décompte du quota ---
+    const urgence = reponseUrgence(message);
+    if (urgence) {
+        setResponseHeader(event, 'Content-Type', 'text/plain; charset=utf-8');
+        return urgence;
+    }
 
     // --- DAILY USAGE LIMIT (SERVER SIDE) ---
     const MAX_DAILY = 10;

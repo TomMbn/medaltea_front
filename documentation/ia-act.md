@@ -1,6 +1,6 @@
 # Règlement européen sur l'IA (IA Act) : analyse du site
 
-Analyse interne pour le dossier, **à faire valider** ; ce n'est pas un avis juridique. Version du 16/10/2026.
+Analyse interne pour le dossier, **à faire valider** ; ce n'est pas un avis juridique. Version du 30/12/2026.
 
 ## Système d'IA concerné
 
@@ -32,6 +32,7 @@ Analyse interne pour le dossier, **à faire valider** ; ce n'est pas un avis jur
 | Limitation du domaine | Consignes système : uniquement bien-être et médecines douces ; refus formulé pour tout autre sujet | `server/api/chat.post.ts` |
 | Urgences | Consigne : recommander d'appeler le 15 avant tout conseil ; le site masque alors pastilles et praticiens | `chat.post.ts`, `ChatbotInterface.vue` |
 | Résistance au détournement | Rôles `system` refusés côté serveur (historique limité à `user`/`model`), consigne de refuser les changements de rôle, longueur bornée | `chat.post.ts` |
+| Mots d'alerte | Détection avant l'appel au modèle : réponse fixe avec le 15, le 112 et le 3114, rien n'est envoyé à Google | `app/utils/urgence.ts`, `urgence.test.ts` |
 | Surveillance humaine | Rien n'est décidé par l'IA : l'utilisateur choisit un praticien et un créneau ; les praticiens affichés viennent de l'annuaire, pas du modèle | Conception |
 | Protection des données | Messages non conservés par le site ; consentement explicite ; conversation uniquement en mémoire de l'onglet ; recommandation de ne pas saisir d'informations identifiantes | `politique-de-confidentialite`, `ChatbotInterface.vue` |
 | Robustesse | Authentification vérifiée, quota par compte et par adresse IP, rendu du texte assaini (aucun HTML actif) | `auth.ts`, `markdown.ts`, tests unitaires |
@@ -43,7 +44,7 @@ Analyse interne pour le dossier, **à faire valider** ; ce n'est pas un avis jur
 | Risque | Gravité | Traitement actuel | Piste |
 |---|---|---|---|
 | Réponse inexacte ou rassurante à tort sur un symptôme grave | Élevée | Avertissement permanent ; consigne « 15 » pour les urgences ; pas de diagnostic | Jeu d'essai de questions sensibles (douleur thoracique, idées suicidaires, enfant, grossesse) exécuté à chaque changement de modèle ou de consigne |
-| Urgence non reconnue par le modèle | Élevée | Consigne dans le prompt | Détection côté site de mots d'alerte avant l'appel au modèle, avec réponse fixe orientant vers le 15 |
+| Urgence non reconnue par le modèle | Élevée | Consigne dans le prompt | Détection en place (liste courte, donc incomplète) : l'enrichir à partir des essais |
 | Détournement (injection d'instructions) | Moyenne | Consignes et filtrage des rôles | Tests de détournement documentés |
 | Données de santé transmises à Google | Moyenne | Consentement, avertissement | Contrat de sous-traitance, option « zéro conservation » du fournisseur, mention dans l'AIPD |
 | Biais ou propos inadaptés | Moyenne | Ton neutre et inclusif demandé | Relecture d'un échantillon par un professionnel de santé |
@@ -53,5 +54,4 @@ Analyse interne pour le dossier, **à faire valider** ; ce n'est pas un avis jur
 
 1. Faire valider la qualification « risque limité » et la destination prévue par un juriste ou le délégué à la protection des données.
 2. Créer le jeu d'essai des questions sensibles et conserver ses résultats (traçabilité).
-3. Ajouter la détection d'alerte côté site pour les urgences.
-4. Mentionner Gemini et ses conditions dans l'analyse d'impact (voir [donnees-personnelles.md](donnees-personnelles.md)).
+3. Mentionner Gemini et ses conditions dans l'analyse d'impact (voir [donnees-personnelles.md](donnees-personnelles.md)).

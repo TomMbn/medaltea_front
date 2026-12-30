@@ -18,7 +18,7 @@ async function ouvrirChat(page: Page, baseURL: string | undefined, query = '') {
 
 const saisie = (page: Page) => page.getByRole('textbox', { name: 'Votre message à Léya' })
 const accorder = async (page: Page) => {
-  await page.getByRole('checkbox', { name: /J’accepte que mes messages/ }).check()
+  await page.getByRole('checkbox', { name: /j’accepte que mes messages/ }).check()
   await page.getByRole('button', { name: 'Commencer la conversation' }).click()
 }
 

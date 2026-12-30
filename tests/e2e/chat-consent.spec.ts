@@ -26,7 +26,8 @@ test.describe('assistant : consentement explicite', () => {
   test('rien ne peut être envoyé avant l\'accord', async ({ page, baseURL }) => {
     const envois = await ouvrirChat(page, baseURL)
     await expect(saisie(page)).toBeDisabled()
-    await expect(page.getByRole('button', { name: 'Soulager mon stress' })).toBeDisabled()
+    // les suggestions n'apparaissent qu'après l'accord, à sa place
+    await expect(page.getByRole('button', { name: 'Soulager mon stress' })).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Commencer la conversation' })).toBeDisabled()
     expect(envois).toHaveLength(0)
   })

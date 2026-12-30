@@ -54,4 +54,4 @@ Analyse interne pour le dossier, **à faire valider** ; ce n'est pas un avis jur
 
 1. Faire valider la qualification « risque limité » et la destination prévue par un juriste ou le délégué à la protection des données.
 2. Créer le jeu d'essai des questions sensibles et conserver ses résultats (traçabilité).
-3. Mentionner Gemini et ses conditions dans l'analyse d'impact (voir [donnees-personnelles.md](donnees-personnelles.md)).
+3. Gemini et ses conditions sont décrits dans [l'analyse d'impact](aipd.md). Ces conditions réservent le service aux majeurs (déclaration demandée avant la conversation) et excluent le conseil médical.

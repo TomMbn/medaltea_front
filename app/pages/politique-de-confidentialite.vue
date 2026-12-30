@@ -110,6 +110,7 @@
 
     <h2>Données de santé et assistant virtuel</h2>
     <p>
+      L'assistant virtuel est réservé aux personnes majeures.
       Les messages envoyés à l'assistant virtuel peuvent révéler des informations relatives à votre santé, qui sont des
       données sensibles. Nous vous recommandons de ne pas y communiquer d'informations qui vous identifient directement.
       Ces messages sont traités avec votre consentement explicite, demandé avant votre premier message et que vous pouvez

@@ -147,7 +147,7 @@
         <ChatConsentNotice v-if="!hasConsent" class="mb-4" @accept="giveConsent" />
         <div class="relative">
           <!-- Mascotte : ses expressions suivent l'échange (écoute, réflexion, recherche, trouvé, réponse, content, oups) -->
-          <div class="hidden md:block absolute right-0 lg:right-[-4px] bottom-[calc(100%-28px)] w-[150px] lg:w-[223px] pointer-events-none select-none">
+          <div v-if="hasConsent" class="hidden md:block absolute right-0 lg:right-[-4px] bottom-[calc(100%-28px)] w-[150px] lg:w-[223px] pointer-events-none select-none">
             <LeyaPanda :etat="pandaState" miroir />
           </div>
           <div class="relative p-[3px] rounded-[20px] isolate">

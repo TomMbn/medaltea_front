@@ -139,6 +139,8 @@ CONSIGNES DE RÉPONSE :
         })());
 
     } catch (error: any) {
+        // Pas de réponse : le message n'est pas décompté du quota de la personne
+        await storage.setItem(storageKey, currentUsage);
         console.error("Gemini API Error:", error);
         throw createError({
             statusCode: error.status || 500,

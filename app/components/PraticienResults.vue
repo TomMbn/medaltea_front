@@ -71,7 +71,9 @@
 
       <div class="mt-8 lg:mt-10 flex flex-wrap items-center justify-between gap-4">
       <h1 id="praticien-results-title" class="font-unbounded font-normal text-[22px] lg:text-[24px] leading-tight text-black" role="status" aria-live="polite">
-        {{ total }} praticien{{ total > 1 ? 's' : '' }}<template v-if="specialityName"> en {{ specialityName.toLowerCase() }}</template><template v-if="place"> à moins de {{ placeRadius }} km de {{ place }}</template><template v-else-if="q"> pour « {{ q }} »</template>
+        <!-- En cas de panne, on n'annonce pas « 0 praticien » : le nombre est inconnu -->
+        <template v-if="error">Recherche indisponible</template>
+        <template v-else>{{ total }} praticien{{ total > 1 ? 's' : '' }}<template v-if="specialityName"> en {{ specialityName.toLowerCase() }}</template><template v-if="place"> à moins de {{ placeRadius }} km de {{ place }}</template><template v-else-if="q"> pour « {{ q }} »</template></template>
       </h1>
       <p v-if="place || (byName && q)" class="basis-full -mt-2 text-[16px] leading-[normal] text-neutre-600">
         <template v-if="place">Recherche autour de {{ place }}, triée par distance. <button type="button" class="underline font-medium text-vert-900 hover:text-vert-600" @click="emit('search-by-name')">Chercher plutôt un praticien nommé « {{ q }} »</button></template>

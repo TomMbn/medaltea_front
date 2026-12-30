@@ -21,7 +21,7 @@ Ce document décrit la **stratégie de tests**, les **scénarios** et la manièr
 
 ## Scénarios
 
-### Tests unitaires (46)
+### Tests unitaires (164)
 
 | Fichier | Scénarios |
 |---|---|
@@ -30,9 +30,11 @@ Ce document décrit la **stratégie de tests**, les **scénarios** et la manièr
 | `schedule.test.ts` | Semaine depuis le serveur ; erreurs (fin avant début, chevauchement, plage incomplète) ; envoi des seules différences ; totaux ; heure de Paris été et hiver |
 | `markdown.test.ts` | Mise en forme ; suppression des scripts et gestionnaires d'événements ; liens `javascript:` neutralisés ; liens externes sans accès à la page ; cadres et styles retirés |
 | `gateway.test.ts` | Routes publiques ; routes protégées ; routes refusées (création, suppression, listes d'utilisateurs) ; chemins truqués (`..`, encodage, retour à la ligne) ; règles ancrées ; cache et champs privés ; validation des recherches, des rendez-vous, des fiches (formats, `https`) et des préférences |
+| `chatConsent.test.ts`, `urgence.test.ts` | Accord à la version en cours uniquement ; mots d'urgence et demandes ordinaires |
+| autres fichiers de `tests/unit/` | Voir le détail ligne par ligne dans le [rapport](RAPPORT-EXECUTION.md) |
 | `demo.test.ts` | Démo praticien : rendez-vous fictifs, confirmation, refus avec motif, simulation et réinitialisation, enregistrement d'une fiche, refus des fonctions réservées au vrai serveur, passage des routes publiques, lien d'agenda fictif ; fiche publique de démonstration limitée au praticien fictif |
 
-### Tests de bout en bout (46)
+### Tests de bout en bout (112)
 
 | Fichier | Scénarios |
 |---|---|
@@ -41,7 +43,10 @@ Ce document décrit la **stratégie de tests**, les **scénarios** et la manièr
 | `demo.spec.ts` | Entrée dans la démo ; tableau de bord ; confirmation d'une demande ; simulation et réinitialisation ; modification de la fiche ; refus des fonctions réservées ; sortie de la démo |
 | `auth.spec.ts` | Règles du mot de passe à l'inscription ; connexion avec de faux identifiants (erreur, aucune session) ; pages privées redirigées vers la connexion ; administration inaccessible ; passerelle : routes non prévues refusées, 401 sans jeton |
 | `responsive.spec.ts` | Aucun défilement horizontal à 320, 375, 768, 1024, 1366 et 1920 px sur 8 pages ; carte « Demander à Léya » visible à 1366 × 768 ; formulaires de connexion et d'inscription sans défilement à 1280 × 620 |
-| `a11y.spec.ts` | axe-core (WCAG 2.1 A et AA) sur 9 pages : aucune anomalie critique ou sérieuse hors contrastes ; contrastes relevés dans le rapport |
+| `chat-consent.spec.ts` | Rien ne part avant l'accord ; envoi, mémorisation et retrait ; question passée dans l'adresse mise en attente |
+| `skip-link.spec.ts` | « Aller au contenu » au clavier |
+| autres fichiers de `tests/e2e/` | Cockpit admin, demandes de rendez-vous, CSP : détail dans le rapport |
+| `a11y.spec.ts` | axe-core (WCAG 2.1 A et AA) sur 14 pages : aucune anomalie critique ou sérieuse hors contrastes ; contrastes relevés dans le rapport |
 
 ## Cas limites couverts
 
@@ -81,5 +86,6 @@ Les rapports détaillés (HTML, captures et traces des échecs) sont dans `tests
 | Critère | Éléments |
 |---|---|
 | Stratégie et scénarios de tests | Ce document : niveaux, scénarios, cas limites, limites |
-| Exécution des tests | 92 tests exécutés, résultats tracés dans le rapport et les artefacts de l'intégration continue, non-régression à chaque push |
+| Recettage | [Cahier de recettage](../documentation/recettage.md) |
+| Exécution des tests | 276 tests exécutés, résultats tracés dans le rapport et les artefacts de l'intégration continue, non-régression à chaque push |
 | Déploiement en continu | Vercel (production) + GitHub Actions (contrôles avant et pendant la fusion) |

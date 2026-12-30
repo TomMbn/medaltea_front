@@ -43,7 +43,7 @@ flowchart TB
   SSR --> GW
   GW -- "Bearer (jeton du cookie)" --> API
   ROUTES -- "auth, profil" --> API
-  ROUTES -- "message + historique" --> GEM
+  ROUTES -- "message + historique, après accord" --> GEM
   ROUTES -- "requête de géocodage" --> IGN
   API --> DB
   API --- JOBS
@@ -77,6 +77,8 @@ flowchart TB
 - **Les secrets restent côté serveur** : clé Gemini, jeton d'authentification (jamais lisible par JavaScript), clé secrète Turnstile (côté API uniquement).
 - **Les contrôles d'accès sont dans l'API.** Les gardes de pages du site (`app/middleware/`) servent à l'interface ; falsifier un cookie d'interface ne donne aucun droit.
 - **Mise en cache prudente.** Seules les routes publiques sont mises en cache partagé (CDN) ; toute réponse authentifiée est en `no-store`.
+- **Assistant.** Rien ne part vers Google sans accord explicite ; les messages contenant des mots d'urgence reçoivent une réponse fixe.
+- **Cockpit, demandes et prospection.** Les pages `/admin` n'affichent que des agrégats ; les demandes de rendez-vous à un praticien non inscrit alimentent la prospection, sans nom de patient dans celle-ci. Tout passe par la passerelle.
 - **Dégradation douce.** Carte : si le fond ne charge pas, un message invite à utiliser la liste ; assistant : message clair en cas de limite atteinte ou de service indisponible.
 - **Évolutivité.** Le site est sans état (état dans l'API et dans les cookies) : Vercel multiplie les instances sans coordination. Le quota du chat est un cache par instance ; pour un trafic élevé, il devrait passer dans un stockage partagé (Redis ou la base).
 

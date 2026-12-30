@@ -26,6 +26,18 @@
           <td>Durée du compte, puis suppression à la demande</td>
         </tr>
         <tr>
+          <td>Réservation sans compte</td>
+          <td>Prénom, nom, e-mail, téléphone, motif facultatif</td>
+          <td>Exécution du service demandé ; votre consentement explicite pour le motif</td>
+          <td>Une demande non traitée expire sous 48 h ; vos coordonnées sont anonymisées 90 jours après la date du rendez-vous ; vous pouvez les supprimer avec le lien de gestion</td>
+        </tr>
+        <tr>
+          <td>Rendez-vous avec un compte</td>
+          <td>Créneau, prestation, motif facultatif</td>
+          <td>Exécution du contrat ; votre consentement pour le motif</td>
+          <td>Durée du compte ; le motif est effacé 24 mois après la fin du rendez-vous</td>
+        </tr>
+        <tr>
           <td>Assistant virtuel (chatbot)</td>
           <td>Messages que vous saisissez, pouvant contenir des informations de santé</td>
           <td>Votre consentement explicite</td>
@@ -76,6 +88,18 @@
           <td>Le temps de l'instruction de la demande, puis un an après la décision</td>
         </tr>
         <tr>
+          <td>Lien d'abonnement à l'agenda (praticiens)</td>
+          <td>Prestation et prénom du patient, jamais le motif, le téléphone ni l'e-mail</td>
+          <td>Consentement du praticien, qui active lui-même le lien</td>
+          <td>Jusqu'à désactivation du lien</td>
+        </tr>
+        <tr>
+          <td>Suivi des échanges avec un praticien non inscrit (prospection)</td>
+          <td>Coordonnées professionnelles de la fiche, statut, dates et notes des contacts, nombre de demandes reçues (aucune donnée de patient)</td>
+          <td>Intérêt légitime (proposer au praticien de rejoindre le service) ; vous pouvez vous y opposer</td>
+          <td>3 ans sans activité, sauf collaboration en cours ; l'opposition est conservée pour être respectée</td>
+        </tr>
+        <tr>
           <td>Échanges avec notre équipe</td>
           <td>Email et contenu de votre message</td>
           <td>Intérêt légitime</td>
@@ -86,11 +110,14 @@
 
     <h2>Données de santé et assistant virtuel</h2>
     <p>
+      L'assistant virtuel est réservé aux personnes majeures.
       Les messages envoyés à l'assistant virtuel peuvent révéler des informations relatives à votre santé, qui sont des
       données sensibles. Nous vous recommandons de ne pas y communiquer d'informations qui vous identifient directement.
-      Ces messages sont traités avec votre consentement explicite, que vous pouvez retirer à tout moment, et sont
+      Ces messages sont traités avec votre consentement explicite, demandé avant votre premier message et que vous pouvez
+      retirer à tout moment depuis la page de l'assistant, et sont
       transmis à notre sous-traitant Google (modèle Gemini) pour générer les réponses. {{ legal.brandName }} ne
-      conserve pas ces conversations ; Google peut toutefois les traiter selon ses propres conditions d'utilisation de l'API.
+      conserve pas ces conversations. Dans le cadre du service payant utilisé, Google n'utilise pas ces messages pour améliorer
+      ses produits, mais les conserve pendant une durée limitée pour détecter les usages abusifs.
     </p>
 
     <h2>Fiches de praticiens créées par {{ legal.brandName }}</h2>

@@ -2,7 +2,8 @@
   <div>
     <ProPageHead title="Horaires" subtitle="Votre semaine type : les créneaux proposés aux patients en découlent. Pour un congé ponctuel, utilisez la page Absences." class="mb-1" />
     <div class="bg-white rounded-[28px] p-5 sm:p-8">
-      <ProWeeklyHours />
+      <!-- Données chargées dans le navigateur seulement : rendu côté client pour éviter des interrupteurs figés après hydratation -->
+      <ClientOnly><ProWeeklyHours /></ClientOnly>
     </div>
   </div>
 </template>

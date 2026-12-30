@@ -34,9 +34,11 @@
           <img src="/images/logo.svg" alt="Léya" class="h-12 lg:h-[65px] w-auto" />
           <h2 class="mt-8 lg:mt-[68px] font-unbounded font-normal text-[22px] sm:text-[28px] lg:text-[32px] leading-[normal] text-vert-900 text-center">Posez-moi votre question</h2>
 
+          <ChatConsentNotice v-if="!hasConsent" class="w-full mt-8" @accept="giveConsent" />
+
           <div class="panda-zone relative w-full mt-12 lg:mt-[46px]">
             <!-- Mascotte, posée sur le bord de la saisie -->
-            <img src="/images/chatbot-mascotte-accueil.webp" alt="" aria-hidden="true" width="148" height="175" class="panda hidden sm:block absolute right-6 lg:right-[-4px] bottom-[calc(100%-22px)] w-[110px] lg:w-[148px] xl:w-[110px] 2xl:w-[148px] h-auto pointer-events-none select-none" />
+            <img src="/images/chatbot-mascotte-accueil.webp" alt="" v-if="hasConsent" aria-hidden="true" width="148" height="175" class="panda hidden sm:block absolute right-6 lg:right-[-4px] bottom-[calc(100%-22px)] w-[110px] lg:w-[148px] xl:w-[110px] 2xl:w-[148px] h-auto pointer-events-none select-none" />
             <div class="relative p-[3px] rounded-[20px] isolate">
               <div class="absolute inset-0 rounded-[20px] -z-10" style="background: linear-gradient(90deg, #EC7F7A 0%, #FFFFFF 47%, #90BAD1 100%)"></div>
               <div class="focus-ring-within bg-white rounded-[17.5px] px-5 lg:pl-[23px] lg:pr-8 pt-5 pb-5 lg:pb-[23px] flex flex-col gap-6 lg:gap-[35px]">
@@ -46,18 +48,18 @@
                     aria-label="Votre message à Léya"
                     rows="1"
                     maxlength="2000"
-                    :disabled="isBusy || isLimitReached"
+                    :disabled="isInputLocked"
                     class="focus-in-parent flex-1 [field-sizing:content] max-h-40 text-[18px] lg:text-[26px] leading-[normal] text-vert-900 placeholder-neutre-500 resize-none bg-transparent focus:outline-none disabled:opacity-50"
                     :placeholder="isLimitReached ? 'Limite quotidienne atteinte (10/10)' : 'Je n’arrive plus à m’endormir, qui consulter ?'"
                     @keydown.enter.exact.prevent="sendMessage"
                   ></textarea>
-                  <button type="button" aria-label="Envoyer le message" :disabled="isBusy || !userInput.trim() || isLimitReached" class="send-btn" @click="sendMessage">
+                  <button type="button" aria-label="Envoyer le message" :disabled="isInputLocked || !userInput.trim()" class="send-btn" @click="sendMessage">
                     <ArrowUp v-if="!isLimitReached" :size="22" stroke-width="2.5" aria-hidden="true" />
                     <Ban v-else :size="22" stroke-width="2.5" aria-hidden="true" />
                   </button>
                 </div>
                 <div class="flex flex-wrap gap-3 lg:gap-[22px]">
-                  <button v-for="chip in suggestions" :key="chip" type="button" class="h-12 lg:h-[61px] px-[10px] min-w-[0] bg-white border border-neutre-200 rounded-[20px] text-[16px] lg:text-[20px] text-black leading-[normal] hover:bg-bleu-50 transition-colors disabled:opacity-50" :disabled="isBusy || isLimitReached" @click="userInput = chip; sendMessage()">{{ chip }}</button>
+                  <button v-for="chip in suggestions" :key="chip" type="button" class="h-12 lg:h-[61px] px-[10px] min-w-[0] bg-white border border-neutre-200 rounded-[20px] text-[16px] lg:text-[20px] text-black leading-[normal] hover:bg-bleu-50 transition-colors disabled:opacity-50" :disabled="isInputLocked" @click="userInput = chip; sendMessage()">{{ chip }}</button>
                 </div>
               </div>
             </div>
@@ -66,7 +68,9 @@
           <p class="mt-5 lg:mt-[22px] text-center text-[14px] lg:text-[16px] text-neutre-600 leading-snug">Exemples : « Je me réveille à 4 h chaque nuit » · « J’ai mal au bas du dos depuis une semaine »</p>
           <p class="mt-6 lg:mt-[25px] flex items-start justify-center gap-2 text-center text-[14px] lg:text-[16px] text-vert-600 leading-snug max-w-[786px]">
             <Info :size="16" class="shrink-0 mt-0.5" aria-hidden="true" />
-            <span>Léya ne pose pas de diagnostic et ne remplace pas un avis médical. En cas d’urgence, appelez le 15. Évitez de saisir des informations qui vous identifient. <NuxtLink to="/politique-de-confidentialite" class="underline">Confidentialité</NuxtLink></span>
+            <span>Léya ne pose pas de diagnostic et ne remplace pas un avis médical. En cas d’urgence, appelez le 15. Évitez de saisir des informations qui vous identifient. <NuxtLink to="/politique-de-confidentialite" class="underline">Confidentialité</NuxtLink>
+              <template v-if="hasConsent"> · <button type="button" class="underline" @click="withdrawConsent">Retirer mon accord</button></template>
+            </span>
           </p>
         </div>
       </div>
@@ -140,9 +144,10 @@
         <div v-if="canSuggestPractitioners" class="mb-4 flex flex-wrap gap-2.5">
           <NuxtLink :to="otherPractitionersLink" class="inline-flex bg-white text-vert-900 text-[16px] font-medium rounded-full px-4 py-[9px] leading-[normal] hover:bg-bleu-50 transition-colors">{{ otherPractitionersLink === '/trouver-un-praticien' ? 'Trouver un praticien' : 'Voir d’autres praticiens' }}</NuxtLink>
         </div>
+        <ChatConsentNotice v-if="!hasConsent" class="mb-4" @accept="giveConsent" />
         <div class="relative">
           <!-- Mascotte : ses expressions suivent l'échange (écoute, réflexion, recherche, trouvé, réponse, content, oups) -->
-          <div class="hidden md:block absolute right-0 lg:right-[-4px] bottom-[calc(100%-28px)] w-[150px] lg:w-[223px] pointer-events-none select-none">
+          <div v-if="hasConsent" class="hidden md:block absolute right-0 lg:right-[-4px] bottom-[calc(100%-28px)] w-[150px] lg:w-[223px] pointer-events-none select-none">
             <LeyaPanda :etat="pandaState" miroir />
           </div>
           <div class="relative p-[3px] rounded-[20px] isolate">
@@ -153,12 +158,12 @@
                 type="text"
                 aria-label="Votre message à Léya"
                 maxlength="2000"
-                :disabled="isBusy || isLimitReached"
+                :disabled="isInputLocked"
                 class="focus-in-parent flex-1 min-w-0 text-[18px] lg:text-[20px] text-vert-900 placeholder-neutre-500 bg-transparent focus:outline-none disabled:opacity-50"
                 :placeholder="isLimitReached ? 'Limite quotidienne atteinte (10/10)' : 'Posez votre question…'"
                 @keydown.enter.exact.prevent="sendMessage"
               />
-              <button type="button" aria-label="Envoyer le message" :disabled="isBusy || !userInput.trim() || isLimitReached" class="send-btn" @click="sendMessage">
+              <button type="button" aria-label="Envoyer le message" :disabled="isInputLocked || !userInput.trim()" class="send-btn" @click="sendMessage">
                 <ArrowUp v-if="!isLimitReached" :size="22" stroke-width="2.5" aria-hidden="true" />
                 <Ban v-else :size="22" stroke-width="2.5" aria-hidden="true" />
               </button>
@@ -168,6 +173,7 @@
         <p class="mt-2.5 text-[14px] lg:text-[16px] text-neutre-600 leading-snug">
           Léya ne remplace pas un avis médical. En cas d’urgence, appelez le 15. Évitez de saisir des informations qui vous identifient.
           <NuxtLink to="/politique-de-confidentialite" class="underline">Confidentialité</NuxtLink>
+          <template v-if="hasConsent"> · <button type="button" class="underline" @click="withdrawConsent">Retirer mon accord</button></template>
         </p>
       </div>
     </section>
@@ -264,6 +270,20 @@ const incrementUsage = () => {
   saveUsage()
 }
 
+// --- Accord explicite avant tout envoi (données de santé possibles, transmises à Google)
+const consent = ref('')
+const hasConsent = computed(() => hasChatConsent(consent.value))
+const isInputLocked = computed(() => !hasConsent.value || isBusy.value || isLimitReached.value)
+function giveConsent() {
+  consent.value = CHAT_CONSENT_VERSION
+  localStorage.setItem(CHAT_CONSENT_KEY, CHAT_CONSENT_VERSION)
+  if (userInput.value.trim()) sendMessage() // question arrivée par l'adresse, en attente de l'accord
+}
+function withdrawConsent() {
+  consent.value = ''
+  localStorage.removeItem(CHAT_CONSENT_KEY)
+}
+
 const suggestions = ['Soulager mon stress', 'Mieux dormir', 'Comprendre une douleur']
 
 const scrollToBottom = async () => {
@@ -320,7 +340,7 @@ async function copyMessage(msg, index) {
 
 const sendMessage = async () => {
   const text = userInput.value.trim()
-  if (!text || isBusy.value || isLimitReached.value) return
+  if (!text || isInputLocked.value) return
   const myEpoch = epochState.value
 
   // Add user message
@@ -342,6 +362,7 @@ const sendMessage = async () => {
       },
       body: JSON.stringify({
         message: text,
+        consent: consent.value,
         history: messages.value.slice(0, -1).map(m => ({
           role: m.role,
           parts: m.parts
@@ -455,6 +476,7 @@ const formatMessage = (text) => renderMarkdown(text)
 
 onMounted(() => {
   loadUsage()
+  consent.value = localStorage.getItem(CHAT_CONSENT_KEY) || ''
   if (messages.value.length) scrollToBottom()
 
   if (route.query.q) {

@@ -53,4 +53,17 @@ test.describe('assistant : consentement explicite', () => {
     await accorder(page)
     await expect.poll(() => envois.length).toBe(1)
   })
+
+  test('la mascotte ne recouvre pas les réponses', async ({ page, baseURL }) => {
+    for (const taille of [{ width: 1512, height: 768 }, { width: 768, height: 1024 }]) {
+      await page.setViewportSize(taille)
+      await ouvrirChat(page, baseURL)
+      if (await page.getByRole('button', { name: 'Commencer la conversation' }).count()) await accorder(page)
+      await saisie(page).fill('Je dors mal')
+      await saisie(page).press('Enter')
+      const reponse = await page.locator('.markdown-content').last().boundingBox()
+      const mascotte = await page.getByTestId('mascotte-conversation').boundingBox()
+      expect(reponse!.x + reponse!.width).toBeLessThanOrEqual(mascotte!.x + 25)
+    }
+  })
 })

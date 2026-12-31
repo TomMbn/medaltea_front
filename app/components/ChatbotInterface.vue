@@ -76,7 +76,8 @@
       </div>
 
       <!-- Conversation -->
-      <div v-else ref="chatHistoryRef" class="flex-1 min-h-0 overflow-y-auto scrollbar-hide pt-2 pb-6 flex flex-col gap-5" aria-live="polite">
+      <!-- La marge de droite réserve la place de la mascotte, qui dépasse de la barre de saisie et recouvrait les réponses -->
+      <div v-else ref="chatHistoryRef" class="flex-1 min-h-0 overflow-y-auto scrollbar-hide pt-2 pb-6 flex flex-col gap-5" :class="{ 'md:pr-[150px] lg:pr-[210px]': hasConsent }" aria-live="polite">
         <template v-for="(msg, index) in messages" :key="index">
           <!-- Message de l'utilisateur -->
           <div v-if="msg.role === 'user'" class="flex justify-end">
@@ -147,7 +148,7 @@
         <ChatConsentNotice v-if="!hasConsent" class="mb-4" @accept="giveConsent" />
         <div class="relative">
           <!-- Mascotte : ses expressions suivent l'échange (écoute, réflexion, recherche, trouvé, réponse, content, oups) -->
-          <div v-if="hasConsent" class="hidden md:block absolute right-0 lg:right-[-4px] bottom-[calc(100%-28px)] w-[150px] lg:w-[223px] pointer-events-none select-none">
+          <div v-if="hasConsent" data-testid="mascotte-conversation" class="hidden md:block absolute right-0 lg:right-[-4px] bottom-[calc(100%-28px)] w-[150px] lg:w-[223px] pointer-events-none select-none">
             <LeyaPanda :etat="pandaState" miroir />
           </div>
           <div class="relative p-[3px] rounded-[20px] isolate">

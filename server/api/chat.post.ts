@@ -45,10 +45,9 @@ export default defineEventHandler(async (event) => {
     const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
     const storageKey = `usage:${today}:${user.id}`;
 
-    const storage = useStorage('cache'); // Using memory/cache storage context
-    const currentUsage: any = (await storage.getItem(storageKey)) || 0;
+    const compteur = creerCompteur(process.env, $fetch, useStorage('cache'));
 
-    if (currentUsage >= MAX_DAILY) {
+    if ((await compteur.ajouter(storageKey, 1)) > MAX_DAILY) {
         trackUserEvent(event, 'chat_quota_reached', { scope: 'user' });
         throw createError({
             statusCode: 429,
@@ -56,23 +55,16 @@ export default defineEventHandler(async (event) => {
         });
     }
 
-    // Increment usage immediately or later? 
-    // Usually better to increment before calling the AI to prevent race conditions or abuse during long streams
-    await storage.setItem(storageKey, currentUsage + 1);
-
     // --- IP BASED RATE LIMIT (ADDITIONAL PROTECTION) ---
     const ip = getHeader(event, 'x-forwarded-for')?.split(',')[0] || event.node.req.socket.remoteAddress || 'unknown';
-    const rateLimitKey = `rate-limit:ip:${today}:${ip}`;
-    const ipUsage : any = await storage.getItem(rateLimitKey) || 0;
-    
-    if (ipUsage >= 30) { // Safety limit for IPs to prevent bot storms even if authenticated
+
+    if ((await compteur.ajouter(`rate-limit:ip:${today}:${ip}`, 1)) > 30) { // Safety limit for IPs to prevent bot storms even if authenticated
         trackUserEvent(event, 'chat_quota_reached', { scope: 'ip' });
         throw createError({
             statusCode: 429,
             statusMessage: "Trop de requêtes depuis votre adresse IP. Reviens demain !",
         });
     }
-    await storage.setItem(rateLimitKey, ipUsage + 1);
     
     if (!apiKey) {
         throw createError({
@@ -148,7 +140,7 @@ CONSIGNES DE RÉPONSE :
 
     } catch (error: any) {
         // Pas de réponse : le message n'est pas décompté du quota de la personne
-        await storage.setItem(storageKey, currentUsage);
+        await compteur.ajouter(storageKey, -1);
         console.error("Gemini API Error:", error);
         throw createError({
             statusCode: error.status || 500,
